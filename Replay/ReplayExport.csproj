@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <HeldotaRoot Condition="'$(HeldotaRoot)'==''">C:\dev\heldota</HeldotaRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(HeldotaRoot)\src\Heldota.Calibration\Heldota.Calibration.csproj" />
+    <ProjectReference Include="$(HeldotaRoot)\src\Heldota.Viewer.Core\Heldota.Viewer.Core.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dota 2 · HelenUI</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/replay.css">
+<link rel="stylesheet" href="/inventory.css">
+<style>
+main{max-width:1540px}
+.panes{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(345px,1fr);gap:18px;align-items:start}
+.toolbar,.foot,.strip{padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.toolbar{font-size:13px}.toolbar label{display:flex;align-items:center;gap:8px}
+#opacity{width:84px}input[type=range]{accent-color:var(--accent);cursor:pointer}
+#screen{position:relative;background:#07090b;cursor:pointer}
+#screen video{max-height:none}#mask,#sampleMask,#boxes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.foot{border-bottom:1px solid var(--line)}.foot input{flex:1;min-width:90px}
+#go{background:var(--accent);color:#16171a;min-width:46px;justify-content:center}
+#clockReadout{border-top:1px solid var(--line);padding:12px 16px 16px}
+#clockReadout .row{flex-wrap:wrap;margin-bottom:8px}
+#dialTime{font:600 17px var(--mono);color:var(--mint)}
+#dialStrip{display:flex;gap:2px;margin:8px 0}
+#dialStrip button{position:relative;display:block;flex:1;min-width:0;height:20px;background:#347669;padding:0;border-radius:2px}
+#dialStrip button:hover,#dialStrip button:focus-visible{background:var(--mint)}
+#dialStrip button[data-missing]{background:#5d4b4c}
+#dialStrip button[aria-pressed=true]{background:var(--accent)}
+#dialProof{font-size:12px;color:var(--dim)}
+#alignment{padding:10px 14px;margin:12px 0 0}
+#alignment summary{cursor:pointer;font-size:14px;font-weight:600}
+#alignment summary span{font:12px var(--mono);color:#ffbc8c;margin-left:10px}
+#alignment p{font-size:13px;color:var(--dim)}
+#alignment td,#alignment th{padding:6px;font-size:12px}
+#alignment :is(td,th):first-child{width:20%}
+#alignment button{color:var(--mint);font:13px var(--mono);min-height:26px;padding:2px}
+#alignment tr[aria-current]{background:#2d3035}
+#fields{display:flex;gap:3px;flex-wrap:wrap;padding:0 10px 9px}
+#values button{display:block;text-align:right;padding:0;white-space:normal;width:100%;font:inherit;color:inherit;overflow-wrap:anywhere}
+#values button:hover,#values button[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+#values button small{display:block;font-size:11px;margin-top:3px;color:var(--dim)}
+#boxHint{margin:6px 12px 10px;font-size:12px;color:var(--dim)}
+aside{min-width:0}aside section+section{margin-top:14px}
+section h2{font-size:16px}small,.dim,.strip{color:var(--dim);font-size:13px}
+.strip{gap:6px}.strip button{font:13px var(--mono);border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+th,td{text-align:right;padding:8px 12px;border-top:1px solid var(--line);font:13px var(--mono);overflow-wrap:anywhere}
+th{color:var(--dim);font:600 12px "Segoe UI",sans-serif}
+td:first-child,th:first-child{text-align:left;font-family:"Segoe UI",sans-serif;width:31%}
+td:nth-child(2){color:var(--mint)}td:nth-child(3){color:var(--accent)}
+#legend{display:grid;grid-template-columns:repeat(4,1fr);padding:0 16px 14px;gap:8px 15px}
+#legend button{display:flex;align-items:center;gap:6px;font-size:12px;padding:5px 7px;border:1px solid var(--line)}
+#legend button[aria-pressed=true]{color:#f4f3ef;background:#282b30}
+#legend button[aria-pressed=false]{opacity:.56}
+#maskBar{gap:6px}#maskBar h2{margin-right:auto}
+#maskBar button{font-size:12px;background:#25282e}
+#layerTip{margin:0 16px 12px;font-size:12px;color:var(--dim)}
+#legend i{width:9px;height:9px;border-radius:3px}#legend span{margin-left:auto;color:var(--dim);font:12px var(--mono)}
+time{font:13px var(--mono);color:var(--accent)}a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}
+p{margin:12px 0}.toolbar small{margin-left:auto}#problem{color:#ff9f9f}
+@media(max-width:1000px){.panes{grid-template-columns:1fr}aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}aside section+section{margin:0}}
+@media(max-width:690px){aside{grid-template-columns:1fr}#legend{grid-template-columns:1fr 1fr}#part,header .divider,header .extra{display:none}.foot,.toolbar{gap:6px;padding:9px}.strip{padding:10px}.strip button{padding:6px}main{width:96%}}
+</style>
+<link rel="stylesheet" href="/desk.css">
+<script defer src="/evidence.js"></script>
+<script defer src="/presentation.js"></script>
+<script defer src="/review.js"></script>
+<script defer src="/inventory.js"></script>
+<script defer src="/replay.js"></script>
+<body class="desk dota">
+<header><b><img src="/icon.svg" width="24" height="24" alt="Engrenagens do Passado">HelenUI</b><h1>Dota 2</h1>
+  <nav id="takes" aria-label="Fontes independentes"><button id="playerTab">Jogador</button><button id="spectatorTab">Espectador</button><button id="replayTab">Replays</button></nav>
+  <span class="gap"></span><span id="part">Validação do perfil</span><a id="download" href="/report.json" download>Dados do HUD ↓</a>
+</header>
+<main>
+  <div id="problem" role="alert"></div>
+  <div id="replayArea" hidden>
+    <div id="library">
+      <label for="matchSelect">Partida</label>
+      <select id="matchSelect" aria-label="Escolher partida"></select>
+      <button id="refreshMatches">Atualizar</button>
+      <span id="libraryCount" role="status"></span>
+      <span class="gap"></span><a id="matchLink" href="#replay">Link da partida</a>
+    </div>
+    <details id="personalGames" hidden>
+      <summary><strong id="personalHero"></strong><span id="personalRecord"></span></summary>
+      <p>Este participante é o único presente em todas as oito partidas baixadas. A seleção inicial usa essa coincidência. Você pode escolher outro herói no mapa ou na lista.</p>
+      <div class="gameHistory"><table><thead><tr><th>Partida</th><th>Herói</th><th>Time</th><th>K / D / A</th><th>Resultado</th><th>Duração</th></tr></thead><tbody id="gameRows"></tbody></table></div>
+    </details>
+    <div id="matchContent" hidden>
+    <section id="matchClock">
+      <div class="scoreboard"><b>Radiant</b><strong id="radiantScore"></strong><div><time id="gameTime"></time><small id="phase"></small></div><strong id="direScore"></strong><b>Dire</b></div>
+      <div class="foot"><button id="runReplay" aria-label="Reproduzir replay">▶</button>
+        <input id="replaySeek" type="range" min="0" value="0" aria-label="Tick da partida">
+        <select id="pace" aria-label="Velocidade do replay"><option value="1">1×</option><option value="4">4×</option><option value="10" selected>10×</option><option value="30">30×</option><option value="60">60×</option></select>
+        <small id="tick"></small>
+      </div>
+      <div class="strip" id="bookmarks"></div>
+      <div id="matchBounds" hidden>
+        <small id="phaseInfo"></small>
+        <label><input type="checkbox" id="postGame"> Incluir pós-jogo</label>
+      </div>
+    </section>
+    <section id="replayHud" hidden>
+      <div class="hudHead">
+        <select id="heroSelect" aria-label="Inspecionar herói"><option value="">Equipes</option></select>
+        <h2 id="metricTitle">Vantagem de patrimônio</h2><output id="metricValue"></output>
+        <span class="gap"></span>
+        <small id="statTick"></small>
+        <a id="hudLink" href="#replay">Link deste instante</a>
+        <a id="hudDownload" href="/replay-hud.json" download="replay-hud.json">Dados individuais ↓</a>
+      </div>
+      <div id="hudPlots">
+        <div id="worthTrack">
+          <canvas id="worthPlot" width="1400" height="110" aria-label="Patrimônio ao longo da partida. Clique para navegar." title="Ir para a amostra mais próxima"></canvas>
+          <div id="worthAxis"><span id="worthStart"></span><span id="worthHint"></span><span id="worthEnd"></span></div>
+        </div>
+        <div id="heroStats" hidden>
+          <div><small>Abates / mortes / assistências</small><output id="heroKda"></output></div>
+          <div><small>LH / DN</small><output id="heroFarm"></output></div>
+          <div><small>Ouro</small><output id="heroGold"></output></div>
+          <div><small>Mana</small><output id="heroMana"></output></div>
+        </div>
+      </div>
+      <div id="bag" hidden>
+        <div class="bagTools">
+          <b>Inventário</b><small id="bagLabel"></small>
+          <span class="gap"></span>
+          <button id="bagPrev" aria-label="Alteração de inventário anterior">‹ Anterior</button>
+          <select id="bagEvents" aria-label="Mudanças do inventário"></select>
+          <button id="bagNext" aria-label="Próxima alteração de inventário">Próxima ›</button>
+        </div>
+        <ol id="bagSlots"></ol>
+      </div>
+      <small id="hudInfo"></small>
+    </section>
+    <div id="matchGrid">
+      <section aria-label="Mapa da partida">
+        <div class="toolbar" id="worldModes" role="group" aria-label="Visualização da partida">
+          <button id="map2d" aria-pressed="true" aria-controls="world">Mapa 2D</button>
+          <button id="map3d" aria-pressed="false" aria-controls="dxView" title="Helengine · DirectX 9">Helengine 3D</button>
+          <small id="mapTime"></small>
+        </div>
+        <canvas width="820" height="820" id="world" aria-label="Posições XY dos heróis. Selecione uma linha para ver a trajetória."></canvas>
+        <div id="dxView" hidden>
+          <div id="dxViewport">
+            <canvas id="dxFrame" width="800" height="800" aria-label="Quadro da partida renderizado pela Helengine em DirectX 9"></canvas>
+            <div id="dxStatus" hidden><span id="dxMessage" role="status"></span><button id="dxRetry" hidden>Tentar de novo</button></div>
+          </div>
+          <div class="toolbar" id="dxCamera" role="group" aria-label="Câmera da Helengine">
+            <button id="dxRun">Reproduzir</button>
+            <span id="dxClock"></span>
+            <button id="dxOverview" aria-pressed="true">Mapa inteiro</button>
+            <button id="dxFollow" aria-pressed="false">Seguir herói</button>
+            <button id="dxExpand" aria-label="Ampliar replay 3D" title="Tela cheia · Espaço para pausar · Esc para sair">⛶</button>
+            <select id="dxZoom" aria-label="Zoom da câmera">
+                <option value="1">Padrão</option><option value="2">Equipe</option><option value="3">Perto</option>
+            </select>
+            <select id="dxRate" aria-label="Atualização do painel 3D" title="Limite de pedidos ao DX9. A velocidade do replay permanece igual.">
+              <option value="30" selected>30 Hz</option><option value="15">15 Hz</option>
+              <option value="10">10 Hz</option><option value="5">5 Hz</option><option value="0">Só na pausa</option>
+            </select>
+          </div>
+        </div>
+        <p class="dim" id="selectedPosition">Selecione um herói para ver a trajetória dos últimos 15 segundos.</p>
+      </section>
+      <section><div class="toolbar"><h2>Heróis</h2><small id="aliveCount"></small></div>
+        <div class="teamColumns"><span>#</span><span>Herói · Nv.</span><span>Vida</span><span>K / D / A</span><span>LH / DN</span><span>Patrimônio</span><span>Ouro</span><span>Mana</span></div>
+        <div id="teams"></div>
+        <div id="teamTotals" aria-label="Totais por equipe no instante selecionado" hidden></div>
+      </section>
+      <section><div class="toolbar"><h2>Eventos</h2><small id="eventCount"></small></div>
+        <label class="filter">Mostrar <select id="eventType" aria-label="Filtrar eventos"><option value="">Todos</option></select></label>
+        <div id="replayEvents"></div>
+      </section>
+    </div>
+    <p class="dim" id="matchNote"></p>
+    </div>
+  </div>
+  <div id="videoArea">
+  <div class="panes">
+    <div>
+      <section>
+        <div class="toolbar"><button id="sam" aria-pressed="true">SAM 3</button><label>Opacidade <input id="opacity" type="range" min="0" max="90" value="33"></label><button id="hud" aria-pressed="false">Áreas do HUD</button><small id="mode"></small></div>
+        <div id="screen"><video id="source" muted playsinline preload="auto"></video><video id="mask" muted playsinline preload="auto" hidden></video><canvas id="sampleMask" width="960" height="540" hidden></canvas><canvas id="boxes" width="1920" height="1080"></canvas></div>
+        <div class="foot"><button id="go" aria-label="Reproduzir">▶</button><time id="clock"></time><input id="bar" type="range" min="0" max="1799" value="0" aria-label="Quadro"><small>30 s · 60 fps</small></div>
+        <div id="keys" class="strip">Amostras do HUD</div>
+        <div id="clockReadout" hidden>
+          <div class="row"><h2>Relógio da partida</h2><output id="dialTime"></output><small id="dialFrame"></small><span class="gap"></span><a href="/clock.json" download>Leituras ↓</a></div>
+          <div id="dialStrip" aria-label="Relógio reconhecido a cada segundo"></div>
+          <div id="dialProof"></div>
+        </div>
+        <div class="toolbar" id="maskBar"><h2>Área por classe</h2><small id="sample"></small>
+          <button id="previousSample" aria-label="Detecção anterior">‹</button><button id="nextSample" aria-label="Próxima detecção">›</button>
+          <button id="restoreLayers">Todas</button><a id="sampleLink" href="#player">Link do quadro</a>
+        </div>
+        <div id="legend"></div>
+        <p id="layerTip">Clique para alternar uma classe. Shift + clique isola a classe. As setas buscam a detecção anterior ou seguinte entre as classes ativas.</p>
+      </section>
+      <p class="dim" id="detail"></p>
+      <div class="row"><a id="webm" download>Vídeo com transparência ↓</a><a href="/sam3.json" download>Polígonos SAM 3 ↓</a></div>
+    </div>
+    <aside>
+      <section><div class="toolbar"><h2>Leitura do HUD</h2><small id="hudAt"></small></div>
+        <div id="fields"><button data-panel="summary" aria-pressed="true">Resumo</button><button data-panel="roster" aria-pressed="false">Equipes</button><button data-panel="items" aria-pressed="false">Inventário</button></div>
+        <table><thead><tr><th>Campo</th><th>Original</th><th>Ajustado</th></tr></thead><tbody id="values"></tbody></table>
+        <p id="boxHint" hidden>Clique em uma leitura para localizar a região no vídeo. O percentual indica a confiança do detector. Um traço indica que o perfil não confirmou uma leitura.</p>
+      </section>
+      <section><div class="toolbar"><h2>Cobertura</h2><small id="count"></small></div>
+        <table><thead><tr><th>Campo</th><th>Original</th><th>Ajustado</th></tr></thead><tbody id="scores"></tbody></table>
+      </section>
+      <section id="alignment" hidden>
+        <details open><summary>Demo de referência <span id="alignmentTotal"></span></summary>
+          <p id="alignmentHint"></p>
+          <table><thead><tr><th>Quadro</th><th>Tempo</th><th>Vídeo</th><th>Demo</th></tr></thead><tbody id="alignmentRows"></tbody></table>
+          <p>Os horários apontam para o mesmo segundo do relógio em partidas distintas. Clique no quadro para ver o vídeo ou no placar da demo para conferir o replay 9059855376.</p>
+          <a href="/alignment.json" download>Comparação das fontes ↓</a>
+        </details>
+      </section>
+    </aside>
+    <section id="evidenceRail">
+      <div class="toolbar"><h2>Leituras · HelenUI</h2><small id="cropFrame"></small></div>
+      <div class="evidenceTools">
+        <select id="cropOrigin" aria-label="Perfil das leituras"><option value="candidate">Ajustado</option><option value="original">Original</option></select>
+        <input id="cropQuery" type="search" placeholder="Filtrar campo ou valor" aria-label="Filtrar campo ou valor">
+        <button id="cropJump">Ir ao quadro</button>
+      </div>
+      <div id="evidenceGallery" class="calibration-evidence-gallery"></div>
+      <p id="evidenceInfo"></p>
+    </section>
+  </div>
+  <p class="dim">São partidas diferentes. As colunas comparam duas versões do perfil no mesmo quadro. O ajuste remove K/D/A e LH/DN como sinais exclusivos de espectador e acrescenta uma leitura dos dígitos no centro da tela. Cobertura mede leituras disponíveis. A precisão depende de validação com o replay correspondente.</p>
+  </div>
+</main>
+</html>

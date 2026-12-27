@@ -1,0 +1,42 @@
+#replayHud{margin:0 0 16px;padding:13px 16px 12px}
+.hudHead,.bagTools{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+.hudHead h2{font-size:15px;font-weight:500;margin:0}
+.hudHead a,.bagTools b,.bagTools button{font-size:13px}
+#replayHud select{padding:6px 12px;max-width:100%}
+#metricValue{font:600 17px var(--mono);font-variant-numeric:tabular-nums}
+#hudPlots{display:flex;align-items:center;gap:16px;margin:12px 0 6px}
+#worthTrack{flex:1;min-width:0}
+#worthPlot{display:block;width:100%;height:70px;background:#101419;cursor:crosshair}
+#worthAxis{display:flex;justify-content:space-between;font:11px var(--mono);color:#bec3ca;padding-top:4px}
+#worthHint{color:var(--dim);font:12px "Segoe UI",sans-serif}
+#heroStats{display:grid;grid-template-columns:1.5fr 1fr;gap:8px 24px;min-width:345px}
+#heroStats output{display:block;color:#f2f3f4;font:15px/1.4 var(--mono)}
+#heroStats small,#bagLabel,#statTick,#hudInfo{font-size:12px}
+#heroGold{color:var(--accent)!important}
+#heroMana{color:#97c8ff!important}
+#bag{border-top:1px solid var(--line);padding-top:8px;margin:10px 0}
+#bagEvents{width:191px;font-size:12px}
+#bagSlots{margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
+#bagSlots li{list-style:none;display:flex;gap:6px;align-items:center;padding:6px;min-height:42px;background:#25282d;border-left:2px solid #454d55;font-size:12px;overflow-wrap:anywhere}
+#bagSlots li:nth-child(n+7){background:#17191d;border-left-color:#655d77}
+#bagSlots li.changed{color:var(--accent);border-left-color:var(--accent);background:#3b3424}
+#bagSlots li.empty:not(.changed){color:#9599a1}
+#bagSlots li small{font:11px var(--mono);color:#b5bacc}
+@media(max-width:1130px){
+  #bagSlots{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #bagSlots li{min-height:34px}
+}
+@media(max-width:800px){
+  #replayHud{padding:12px}
+  #hudPlots{display:block}
+  #heroStats{min-width:0;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);margin-top:10px;gap:6px 10px}
+  #heroStats output{font-size:13px}
+  .hudHead,.bagTools{gap:6px 10px}
+  .hudHead .gap,.bagTools .gap{display:none}
+  #statTick{width:100%}
+  #bagLabel{flex:1;min-width:60%;text-align:right}
+  #bagEvents{flex:1;min-width:85px}
+  #bagSlots li{padding:4px;gap:4px;font-size:11px}
+  #worthHint{font-size:11px}
+  #worthPlot{height:56px}
+}

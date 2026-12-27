@@ -1,0 +1,80 @@
+#matchClock{padding:0 16px;margin-bottom:16px}
+#library{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;margin:0 0 14px}
+#matchSelect{max-width:100%;min-width:0;color:#f4f3ef}
+#libraryCount{font:13px var(--mono);color:var(--dim)}
+#refreshMatches{background:#27292f}
+#matchLink{font-size:13px}
+#personalGames{padding:10px 14px;border:1px solid var(--line);border-radius:7px;margin-bottom:14px}
+#personalGames summary{cursor:pointer}
+#personalGames summary strong{font-size:14px;color:#f2f1ee}
+#personalRecord{color:var(--mint);margin-left:18px;font-size:13px}
+#personalGames p{font-size:13px;color:var(--dim)}
+.gameHistory{overflow-x:auto}
+#personalGames table{min-width:720px;table-layout:auto}
+#personalGames :is(td,th){white-space:nowrap;width:auto;padding:7px 12px;font:13px var(--mono)}
+#personalGames td:nth-child(2){color:#f4f2ed;font-family:"Segoe UI",sans-serif}
+#personalGames tr[aria-current]{background:#2c2e34}
+#personalGames [data-won=true]{color:var(--mint)}
+#personalGames [data-won=false]{color:#ff9f99}
+#commonButton{background:#233530;color:var(--mint)}
+@media(max-width:700px){#personalRecord{display:block;margin:4px 0 0}#library label{display:none}}
+@media(max-width:700px){#matchSelect{width:100%}#library .gap{display:none}#libraryCount{font-size:12px}}
+#matchClock .foot{padding-inline:0}
+.scoreboard{display:flex;align-items:center;justify-content:center;gap:24px;margin:14px auto 0}
+.scoreboard strong,.scoreboard time{font:700 28px var(--mono)}
+.scoreboard strong:first-of-type,.scoreboard b:first-child,#teams [data-team="2"]{color:var(--mint)}
+.scoreboard strong:last-of-type,.scoreboard b:last-child,#teams [data-team="3"]{color:#ff9f99}
+.scoreboard div{display:grid;text-align:center;min-width:122px}
+#runReplay{background:var(--accent);color:#111215;justify-content:center;min-width:40px}
+#replayArea select{background:#27292f;color:#f4f3ef}
+#matchGrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(328px,1fr) minmax(250px,.8fr);gap:16px;align-items:start}
+#matchGrid section{padding:4px 8px 12px;margin:0}
+#matchGrid h2{font-size:17px}
+#world{display:block;max-width:100%;width:min(100%,52vh);aspect-ratio:1;margin:auto;cursor:crosshair}
+#matchGrid [hidden]{display:none}
+#matchGrid :is(#worldModes,#dxCamera){gap:4px;padding:2px 5px}
+#matchGrid :is(#worldModes,#dxCamera) button{padding:2px 7px;white-space:nowrap}
+#matchGrid :is(#worldModes,#dxCamera) button[aria-pressed=true]{color:var(--mint);background:#233530;box-shadow:inset 0 -2px var(--mint)}
+#mapTime{margin-left:auto;font:11px var(--mono)}
+#dxViewport{position:relative;width:min(100%,800px,max(300px,calc(100vh - 458px)));margin:auto;background:#101519}
+@media(max-width:900px){#dxViewport{width:min(100%,400px)}}
+#dxFrame{display:block;width:100%;height:auto;aspect-ratio:1}
+#dxStatus{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;position:absolute;inset:0;margin:auto;height:fit-content;text-align:center;font-size:12px;color:var(--dim)}
+#dxCamera{border-top:1px solid var(--line);flex-wrap:wrap}
+#dxRate{font-size:12px;padding:2px 3px;max-width:110px}
+#dxZoom{margin-left:auto}
+#dxView:not(:fullscreen):not(.expanded) :is(#dxRun,#dxClock){display:none}
+#dxClock{font:14px var(--mono);color:var(--accent)}
+#dxRun{min-width:90px}
+#dxView.expanded{position:fixed;inset:0;z-index:50}
+#dxView:is(:fullscreen,.expanded){display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0a1016}
+#dxView:is(:fullscreen,.expanded) #dxViewport{margin:0;width:min(100vw,calc(100dvh - 75px))}
+#dxView:is(:fullscreen,.expanded) #dxCamera{width:min(100vw,calc(100dvh - 45px));flex-wrap:wrap}
+#dxView:is(:fullscreen,.expanded) #dxFrame{cursor:pointer}
+@media(min-width:1201px){
+  .desk.dota #bookmarks{flex-wrap:wrap;min-width:0}
+  .desk.dota #bookmarks button{flex-shrink:0;white-space:nowrap}
+  .desk.dota #matchClock:has(#bookmarks button:nth-child(11)) #phaseInfo{display:none}
+}
+#selectedPosition{padding-inline:12px;min-height:36px}
+#teams button,#replayEvents button{display:grid;width:100%;text-align:left;border-top:1px solid var(--line);border-radius:0}
+#teams button{grid-template-columns:24px minmax(0,1fr) auto;color:inherit;gap:4px 8px;padding:9px 12px}
+#teams button span:first-child{font:600 13px var(--mono)}
+#teams button span:nth-child(2){color:#f1f0ed;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#teams button span:nth-child(3){font:12px var(--mono)}
+#teams button i{grid-column:2/4;height:4px;background:#35353b;border-radius:4px;overflow:hidden}
+#teams button i b{display:block;height:100%;background:currentColor}
+#teams button[aria-pressed=true]{outline:1px solid currentColor;outline-offset:-1px}
+#replayEvents{overflow-y:auto;max-height:468px;scrollbar-width:thin;scrollbar-color:#63646a transparent}
+#replayEvents button{grid-template-columns:56px 1fr;gap:8px;padding:10px}
+#replayEvents button time{color:var(--dim);font-size:12px}
+#replayEvents button[aria-current]{background:#352e1e;color:var(--accent)}
+#replayArea .filter{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--dim);margin:0 12px 10px;font-size:13px}
+#bookmarks{padding-inline:0}
+#bookmarks button{font:600 13px "Segoe UI",sans-serif}
+#matchBounds{border-top:1px solid var(--line);padding:10px 0;display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+#matchBounds label{display:flex;align-items:center;gap:4px;font-size:13px;color:#e2e3e8;cursor:pointer}
+#postGame{accent-color:var(--accent)}
+#phaseInfo{color:#c3c6ce}
+@media(max-width:1100px){#matchGrid{grid-template-columns:1fr 1fr}#matchGrid section:last-child{grid-column:1/-1}#replayEvents{max-height:250px}}
+@media(max-width:710px){#matchGrid{grid-template-columns:100%;gap:12px}.scoreboard{gap:12px}.scoreboard time,.scoreboard strong{font-size:22px}.scoreboard div{min-width:82px}#matchClock{padding:0 9px}#tick{width:100%}#takes{gap:16px}#takes button{white-space:nowrap;font-size:13px}}
